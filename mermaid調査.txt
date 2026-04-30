@@ -1,0 +1,124 @@
+
+特徴
+
+PlantUMLと異なり(?)、拡張のみで動作可能
+
+
+
+サンプル
+
+```mermaid
+sequenceDiagram
+    participant ユーザー
+    participant ブラウザ
+    participant データベース
+    ユーザー ->> ブラウザ:ログインする
+    ブラウザ ->> データベース:会員情報を照合
+    データベース -->> ブラウザ:結果
+    alt 認証成功
+        ブラウザ　-->> ユーザー:ログイン成功時:ダッシュボード表示
+    else 認証失敗
+        ブラウザ　-->> ユーザー:ログイン失敗時:ログインエラー表示
+    end
+
+
+```
+
+
+
+調査
+
+
+
+
+
+ノードの色は変更できるか？ できないと指摘されるかも
+
+
+
+PDF出力/画像出力はどうやって行う？
+
+
+
+@mermaid-js/mermaid-cli でMermaidファイルをPDFにレンダリングする｜TechRacho by BPS株式会社
+
+
+
+@mermaid-js/mermaid-cli - npm
+
+
+
+npm install -g @mermaid-js/mermaid-cli
+
+mmdc -i input.mmd -o output.svg
+
+テーマ色指定が反映されない
+
+
+
+テーマを"base"にしないと個別定義がテーマで上書きされてしまうらしい
+
+{
+  "backgroundColor": "transparent",
+  "theme": "base",
+  "logLevel": "debug",
+  "themeVariables": {
+    "primaryColor": "white",
+    "primaryTextColor": "black",
+    "primaryBorderColor": "black",
+    "secondaryBorderColor": "black",
+    "tertiaryColor": "black",
+    "tertiaryBorderColor": "black",
+    "lineColor": "black",
+    "activationBorderColor": "black"
+  }
+}
+
+
+
+ mmdc -i .\mermaid_sequence.md -o seq2.svg -c theme.json -b transparent
+
+本来はconfigのbackgroundColor指定が有効になるはずだが何故か無視されるのでコマンドオプションで渡す
+
+
+
+
+
+
+
+出力方法調査 
+
+フローチャート
+
+A[テキスト]	長方形	一般的な処理やステップ
+A(テキスト)	丸（円形）	開始・終了ノード
+A((テキスト))	二重丸	特殊な開始・終了、強調
+A{テキスト}	ひし形	条件分岐（Yes/No判定など）
+A[[テキスト]]	角丸長方形	サブ処理や補助的な処理
+A[/テキスト/]	平行四辺形	入力・出力
+A[\テキスト\]	平行四辺形	入力・出力（逆方向）
+
+
+
+どうにもレイアウトが自由にならないので
+
+名称未設定ファイル - draw.io
+
+を使うようにするか
+
+※: 終端記号はrounded rectangleの黄色い部分を最大限内側にすることで作る
+
+
+
+参考 
+
+
+
+
+
+テーマ設定 | Mermaid ドキュメント
+
+
+
+Mermaid記法で描くフローチャート入門 #Qiita - Qiita
+
